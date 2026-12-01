@@ -49,6 +49,10 @@
   const sendBtn = form.querySelector(".chat__send");
   let busy = false;
 
+  // Strip simple markdown the model may add (shown as plain text anyway)
+  const tidy = (s) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "").replace(/`([^`]+)`/g, "$1").trim();
+
   function bubble(role, text, extra) {
     const el = document.createElement("div");
     el.className = `chat__msg chat__msg--${role}${extra ? " " + extra : ""}`;
@@ -113,7 +117,7 @@
       });
       clearTimeout(timer);
       const data = await res.json().catch(() => ({}));
-      if (data && typeof data.reply === "string" && data.reply.trim()) reply = data.reply.trim();
+      if (data && typeof data.reply === "string" && data.reply.trim()) reply = tidy(data.reply);
       else if (data && data.error) err = data.error;
     } catch (e) { err = "unavailable"; }
 

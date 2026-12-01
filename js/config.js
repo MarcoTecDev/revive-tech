@@ -17,5 +17,5 @@ window.REVIVE_CONFIG = {
   area: "",
 
   // Dirección del chatbot (Cloudflare Worker). Vacío = el chat no aparece.
-  chatEndpoint: ""
+  chatEndpoint: "https://revive-tech-chat.revivetech.workers.dev"
 };
