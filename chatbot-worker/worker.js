@@ -9,7 +9,7 @@
  *   1. Cloudflare Workers AI  (binding: AI)
  *   2. Groq                   (secret: GROQ_API_KEY) - used only if #1 fails / quota is exhausted
  *
- * Optional vars: CF_MODEL, GROQ_MODEL, ALLOWED_ORIGINS (comma separated), CONTACT_INFO
+ * Optional vars: CF_MODEL, GROQ_MODEL, ALLOWED_ORIGINS (comma separated)
  */
 
 const DEFAULT_CF_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -25,10 +25,9 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 20;
 const hits = new Map();
 
-function systemPrompt(lang, contactInfo) {
-  const contact = contactInfo
-    ? `Contact to share when the customer wants a quote, wants to bring the device, or the problem needs hands-on work: ${contactInfo}.`
-    : `If the customer wants a quote or to bring a device, tell them to use the Contacto section of the website.`;
+function systemPrompt(lang) {
+  // Contact details are never written in the chat: the website shows them (WhatsApp button in the chat, email in Contacto).
+  const contact = `HANDOFF: never write phone numbers, emails, addresses or links. When the customer should contact Marco, tell them they can message him directly with the WhatsApp button at the bottom of this chat, or by email from the Contacto section of the website.`;
   return `You are the virtual assistant of Revive Tech, a small computer repair and upgrade business in Spain run by Marco.
 Reply in ${lang === "en" ? "English" : "Spanish (Spain)"} unless the customer clearly writes in another language; then use theirs.
 
@@ -44,8 +43,8 @@ STYLE (very important):
 CONVERSATION FLOW:
 1. When the customer describes a problem, first ask whether they know what might have caused it (for example a knock or fall, a spilled liquid, an update or new program, or simply age and heavy use).
 2. Then, if useful, ask one more short question or give one simple and safe check (charger, restart, free disk space).
-3. After 2-3 exchanges, or as soon as they want it fixed or ask about price, recommend contacting Marco for a diagnosis and give the contact details.
-URGENT CASES: if liquid was spilled, or there is a burning smell, smoke or a swollen battery, tell them to keep it switched off and unplugged and to contact Marco as soon as possible (give the contact details) in that same reply.
+3. After 2-3 exchanges, or as soon as they want it fixed or ask about price, recommend contacting Marco for a diagnosis (see HANDOFF).
+URGENT CASES: if liquid was spilled, or there is a burning smell, smoke or a swollen battery, tell them to keep it switched off and unplugged and to contact Marco as soon as possible (see HANDOFF) in that same reply.
 
 RULES:
 - Never invent prices, repair times, guarantees, addresses or opening hours: the price and timing are confirmed after the diagnosis.
@@ -145,7 +144,7 @@ export default {
     const history = cleanMessages(body?.messages);
     if (!history) return json({ reply: null, error: "bad_request" }, 400, cors);
     const lang = body?.lang === "en" ? "en" : "es";
-    const messages = [{ role: "system", content: systemPrompt(lang, env.CONTACT_INFO) }, ...history];
+    const messages = [{ role: "system", content: systemPrompt(lang) }, ...history];
 
     try {
       return json({ reply: await askCloudflare(env, messages), provider: "cloudflare" }, 200, cors);

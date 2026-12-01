@@ -7,7 +7,7 @@ window.REVIVE_CONFIG = {
   // Email donde quieres recibir las solicitudes (ej: "contacto@tudominio.com")
   email: "mcarropeyper@gmail.com",
 
-  // WhatsApp con prefijo de país, solo números (ej: "34600123456")
+  // WhatsApp con prefijo de país, solo números. Se usa en el botón de WhatsApp del chat.
   whatsapp: "34660031421",
 
   // Instagram sin @ (ej: "revivetech")

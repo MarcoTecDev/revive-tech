@@ -281,3 +281,6 @@ a.clink:hover svg { stroke: var(--blue-2); transform: translate(3px, -3px); }
 .chat__foot .chat__note { padding: 0; }
 .chat__wa { font-size: 13px; font-weight: 500; color: var(--green); }
 .chat__wa:hover { text-decoration: underline; }
+.chat__wa { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 7px 12px 7px 10px; border-radius: 999px; background: rgba(37, 211, 102, .12); border: 1px solid rgba(37, 211, 102, .35); color: #25d366; font-size: 13px; font-weight: 600; transition: background .25s; }
+.chat__wa:hover { background: rgba(37, 211, 102, .2); text-decoration: none; }
+.chat__wa svg { width: 18px; height: 18px; fill: #25d366; flex: none; }

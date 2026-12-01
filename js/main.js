@@ -38,16 +38,14 @@
   /* ---------- Contact links (from js/config.js) ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const arrow = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-  // "34660031421" -> "+34 660 031 421"
-  const fmtPhone = (n) => { const d = String(n).replace(/\D/g, ""); return d.length === 11 && d.startsWith("34") ? `+34 ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8)}` : "+" + d; };
   function buildContact() {
     const items = [];
-    if (CFG.whatsapp) items.push(`<a class="clink" href="https://wa.me/${esc(CFG.whatsapp)}" target="_blank" rel="noopener"><small>WhatsApp</small><span>${esc(fmtPhone(CFG.whatsapp))}</span>${arrow}</a>`);
+    // WhatsApp is offered inside the chat widget (button with logo), not listed here
     if (CFG.email) items.push(`<a class="clink" href="mailto:${esc(CFG.email)}"><small>Email</small><span>${esc(CFG.email)}</span>${arrow}</a>`);
     if (CFG.instagram) items.push(`<a class="clink" href="https://instagram.com/${esc(CFG.instagram)}" target="_blank" rel="noopener"><small>Instagram</small><span>@${esc(CFG.instagram)}</span>${arrow}</a>`);
     if (CFG.area) items.push(`<div class="clink clink--static"><small>${t("ct.area")}</small><span>${esc(CFG.area)}</span></div>`);
     if (CFG.chatEndpoint) items.unshift(`<button type="button" class="clink clink--chat" data-open-chat><small>${t("ct.chatLabel")}</small><span>${t("ct.chatOpen")}</span>${arrow}</button>`);
-    else if (!CFG.whatsapp && !CFG.email && !CFG.instagram) items.push(`<p class="contact__soon"><span class="live"></span>${t("ct.soon")}</p>`);
+    else if (!CFG.email && !CFG.instagram) items.push(`<p class="contact__soon"><span class="live"></span>${t("ct.soon")}</p>`);
     const cl = $("#contactLinks"); if (cl) cl.innerHTML = items.join("");
   }
 
