@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revive Tech · Reparación y mejora de ordenadores</title>
+  <meta name="description" content="Revive Tech: reparamos, mejoramos y optimizamos tus ordenadores para darles una segunda vida. Diagnóstico claro, presupuesto sin sorpresas.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Revive Tech">
+  <meta property="og:description" content="Dale una segunda vida a tu tecnología · Give your tech a second life">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img src="assets/logo-icon-light.png" alt="" class="preloader__logo" width="88" height="87">
+    <svg class="preloader__pulse" viewBox="0 0 200 40"><path d="M0 20 H70 L80 6 L92 36 L104 10 L112 20 H200"/></svg>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="Revive Tech">
+        <img src="assets/logo-icon-light.png" alt="" width="30" height="30">
+        <span>Revive<b>Tech</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#antes-despues" data-i18n="nav.results">Resultados</a>
+        <a href="#proceso" data-i18n="nav.process">Proceso</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <span>/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav__burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow reveal" data-i18n="hero.badge">Reparación · Mejoras · Optimización</p>
+        <h1 class="hero__title reveal" data-i18n="hero.title">Dale una <em>segunda vida</em> a tu tecnología.</h1>
+        <p class="hero__sub reveal" data-i18n="hero.sub">Ese ordenador lento, que se calienta o que ya ni enciende no tiene por qué acabar en la basura. Lo diagnosticamos, lo reparamos y lo dejamos rindiendo como el primer día.</p>
+        <div class="hero__ctas reveal">
+          <a href="#contacto" class="btn"><span data-i18n="hero.cta1">Revive tu equipo</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#servicios" class="link" data-i18n="hero.cta2">Ver servicios</a>
+        </div>
+      </div>
+      <svg class="hero__ecg" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 H700 L730 60 L750 20 L775 105 L800 8 L825 85 L842 60 H1600"/></svg>
+      <div class="container">
+        <ul class="trust reveal">
+          <li><b>01</b><span data-i18n="hero.t1">Diagnóstico claro</span></li>
+          <li><b>02</b><span data-i18n="hero.t2">Presupuesto sin sorpresas</span></li>
+          <li><b>03</b><span data-i18n="hero.t3">Trato cercano</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <header class="head">
+          <p class="eyebrow reveal" data-i18n="svc.eyebrow">Servicios</p>
+          <h2 class="reveal" data-i18n="svc.title">Todo lo que tu equipo necesita para volver a la vida.</h2>
+        </header>
+        <ol class="services">
+          <li class="reveal"><span class="services__n">01</span><h3 data-i18n="svc.1.t">Diagnóstico y reparación</h3><p data-i18n="svc.1.d">¿No enciende, se reinicia o hace ruidos raros? Localizamos el fallo y te explicamos qué pasa antes de tocar nada.</p></li>
+          <li class="reveal"><span class="services__n">02</span><h3 data-i18n="svc.2.t">Mejoras de hardware</h3><p data-i18n="svc.2.d">Cambio de disco duro a SSD y ampliación de RAM: la forma más barata de que un equipo antiguo vuele.</p></li>
+          <li class="reveal"><span class="services__n">03</span><h3 data-i18n="svc.3.t">Limpieza y mantenimiento</h3><p data-i18n="svc.3.d">Limpieza interna de polvo y cambio de pasta térmica para que deje de calentarse y de sonar como un avión.</p></li>
+          <li class="reveal"><span class="services__n">04</span><h3 data-i18n="svc.4.t">Sistemas operativos</h3><p data-i18n="svc.4.d">Instalación limpia de Windows o Linux, controladores y programas esenciales, listo para usar.</p></li>
+          <li class="reveal"><span class="services__n">05</span><h3 data-i18n="svc.5.t">Seguridad y optimización</h3><p data-i18n="svc.5.d">Eliminamos virus, publicidad y programas basura, y ajustamos el sistema para que arranque rápido.</p></li>
+          <li class="reveal"><span class="services__n">06</span><h3 data-i18n="svc.6.t">Copias de seguridad</h3><p data-i18n="svc.6.d">Salvamos tus fotos y documentos y te dejamos un sistema de copias para que no vuelvas a perder nada.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section class="section" id="antes-despues">
+      <div class="container split">
+        <div>
+          <p class="eyebrow reveal" data-i18n="ba.eyebrow">Antes y después</p>
+          <h2 class="reveal" data-i18n="ba.title">El mismo ordenador. Otra vida.</h2>
+          <p class="lead reveal" data-i18n="ba.sub">Arrastra el control para ver la diferencia que puede marcar una buena puesta a punto.</p>
+          <p class="note reveal" data-i18n="ba.note">* Ejemplo ilustrativo. Cada equipo es distinto: te diremos qué mejora esperar antes de empezar.</p>
+        </div>
+        <div class="compare reveal" id="compare" style="--pos:50%">
+          <div class="compare__pane compare__pane--after">
+            <span class="compare__tag compare__tag--after" data-i18n="ba.after">Después</span>
+            <div class="metric"><span data-i18n="ba.m1">Arranque</span><div class="mbar"><i style="width:22%"></i></div><b data-i18n="ba.a1">Segundos</b></div>
+            <div class="metric"><span data-i18n="ba.m2">Abrir programas</span><div class="mbar"><i style="width:18%"></i></div><b data-i18n="ba.a2">Al instante</b></div>
+            <div class="metric"><span data-i18n="ba.m3">Temperatura</span><div class="mbar"><i style="width:40%"></i></div><b data-i18n="ba.a3">Fresco</b></div>
+            <div class="metric"><span data-i18n="ba.m4">Ruido</span><div class="mbar"><i style="width:15%"></i></div><b data-i18n="ba.a4">Silencioso</b></div>
+          </div>
+          <div class="compare__pane compare__pane--before">
+            <span class="compare__tag" data-i18n="ba.before">Antes</span>
+            <div class="metric"><span data-i18n="ba.m1">Arranque</span><div class="mbar"><i style="width:95%"></i></div><b data-i18n="ba.b1">Minutos</b></div>
+            <div class="metric"><span data-i18n="ba.m2">Abrir programas</span><div class="mbar"><i style="width:85%"></i></div><b data-i18n="ba.b2">Eterno</b></div>
+            <div class="metric"><span data-i18n="ba.m3">Temperatura</span><div class="mbar"><i style="width:92%"></i></div><b data-i18n="ba.b3">Ardiendo</b></div>
+            <div class="metric"><span data-i18n="ba.m4">Ruido</span><div class="mbar"><i style="width:88%"></i></div><b data-i18n="ba.b4">Avión</b></div>
+          </div>
+          <div class="compare__handle"><span><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+          <input type="range" min="0" max="100" value="50" class="compare__range" aria-label="Antes / después" id="compareRange">
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="proceso">
+      <div class="container">
+        <header class="head">
+          <p class="eyebrow reveal" data-i18n="pr.eyebrow">Cómo trabajamos</p>
+          <h2 class="reveal" data-i18n="pr.title">De “no funciona” a “como nuevo” en 4 pasos.</h2>
+        </header>
+        <div class="steps reveal" id="steps">
+          <div class="steps__nav" role="tablist">
+            <button class="steps__tab" role="tab" data-step="0"><span class="steps__bar"><i></i></span><span class="steps__num">01</span><span class="steps__label" data-i18n="pr.1.t">Contacto</span></button>
+            <button class="steps__tab" role="tab" data-step="1"><span class="steps__bar"><i></i></span><span class="steps__num">02</span><span class="steps__label" data-i18n="pr.2.t">Diagnóstico</span></button>
+            <button class="steps__tab" role="tab" data-step="2"><span class="steps__bar"><i></i></span><span class="steps__num">03</span><span class="steps__label" data-i18n="pr.3.t">Reparación</span></button>
+            <button class="steps__tab" role="tab" data-step="3"><span class="steps__bar"><i></i></span><span class="steps__num">04</span><span class="steps__label" data-i18n="pr.4.t">Entrega</span></button>
+          </div>
+          <div class="steps__viewport">
+            <div class="steps__track" id="stepsTrack">
+              <div class="step"><span class="step__big">01</span><div><h3 data-i18n="pr.1.h">Cuéntanos qué le pasa</h3><p data-i18n="pr.1.d">Escríbenos. Con una breve descripción del problema ya podemos orientarte.</p></div></div>
+              <div class="step"><span class="step__big">02</span><div><h3 data-i18n="pr.2.h">Diagnóstico y presupuesto</h3><p data-i18n="pr.2.d">Revisamos el equipo a fondo y te explicamos, sin tecnicismos, qué falla y cuánto cuesta. Tú decides.</p></div></div>
+              <div class="step"><span class="step__big">03</span><div><h3 data-i18n="pr.3.h">Manos a la obra</h3><p data-i18n="pr.3.d">Reparamos, mejoramos y probamos el equipo hasta que todo funciona como debe. Te mantenemos informado.</p></div></div>
+              <div class="step"><span class="step__big">04</span><div><h3 data-i18n="pr.4.h">Tu equipo, revivido</h3><p data-i18n="pr.4.d">Te lo devolvemos listo para usar y te contamos qué hemos hecho y cómo mantenerlo en forma.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container split split--faq">
+        <header>
+          <p class="eyebrow reveal" data-i18n="faq.eyebrow">Preguntas frecuentes</p>
+          <h2 class="reveal" data-i18n="faq.title">Resolvemos tus dudas.</h2>
+        </header>
+        <div class="faq">
+          <details class="reveal"><summary data-i18n="faq.1.q">¿Merece la pena arreglar mi ordenador antiguo?</summary><p data-i18n="faq.1.a">En muchos casos sí. Un cambio a SSD y una limpieza pueden hacer que un equipo de varios años vuelva a ir rápido. Si no compensa, te lo diremos con sinceridad.</p></details>
+          <details class="reveal"><summary data-i18n="faq.2.q">¿Cuánto cuesta el diagnóstico?</summary><p data-i18n="faq.2.a">Escríbenos y te lo confirmamos según el tipo de equipo y el problema. Siempre sabrás el precio antes de empezar cualquier reparación.</p></details>
+          <details class="reveal"><summary data-i18n="faq.3.q">¿Perderé mis archivos?</summary><p data-i18n="faq.3.a">Cuidamos tus datos como si fueran nuestros. Antes de cualquier trabajo que afecte al disco te ofrecemos hacer una copia de seguridad.</p></details>
+          <details class="reveal"><summary data-i18n="faq.4.q">¿Cuánto tarda una reparación?</summary><p data-i18n="faq.4.a">Depende del problema y de si hace falta pedir piezas. Te daremos un plazo estimado junto con el presupuesto.</p></details>
+          <details class="reveal"><summary data-i18n="faq.5.q">¿Trabajáis con Mac y con Linux?</summary><p data-i18n="faq.5.a">Trabajamos con Windows y Linux, y podemos revisar tu Mac. Cuéntanos qué equipo tienes y te diremos qué podemos hacer.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <p class="eyebrow reveal" data-i18n="ct.eyebrow">Contacto</p>
+        <h2 class="contact__title reveal" data-i18n="ct.title">¿Listo para revivir tu equipo?</h2>
+        <p class="lead reveal" data-i18n="ct.sub">Cuéntanos qué le pasa y te respondemos lo antes posible.</p>
+        <div class="contact__links reveal" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="brand"><img src="assets/logo-icon-light.png" alt="" width="26" height="26"><span>Revive<b>Tech</b></span></a>
+      <p>© <span id="year"></span> Revive Tech · <span data-i18n="ft.tag">Dale una segunda vida a tu tecnología.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
