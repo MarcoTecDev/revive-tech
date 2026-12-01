@@ -65,6 +65,14 @@ window.I18N = {
 
     "ct.eyebrow": "Contacto", "ct.title": "¿Listo para revivir tu equipo?",
     "ct.sub": "Cuéntanos qué le pasa y te respondemos lo antes posible.",
+    "ct.chatLabel": "Asistente con IA", "ct.chatOpen": "Abrir el chat",
+    "chat.title": "Chat de Revive Tech", "chat.open": "Abrir chat", "chat.close": "Cerrar chat", "chat.send": "Enviar",
+    "chat.status": "Asistente con IA", "chat.placeholder": "Escribe tu pregunta…",
+    "chat.hello": "¡Hola! Soy el asistente de Revive Tech. Cuéntame qué le pasa a tu ordenador y te ayudo a ver qué puede ser.",
+    "chat.s1": "Mi ordenador va muy lento", "chat.s2": "No enciende", "chat.s3": "¿Cómo funciona el presupuesto?",
+    "chat.note": "Respuestas generadas por IA; pueden contener errores. No compartas contraseñas ni datos bancarios.",
+    "chat.errDown": "Ahora mismo no puedo responder. Inténtalo un poco más tarde o usa las opciones de contacto de la web.",
+    "chat.errRate": "Has enviado muchos mensajes seguidos. Espera unos minutos y vuelve a intentarlo.",
     "ct.area": "Zona de servicio", "ct.soon": "Muy pronto podrás escribirnos aquí mismo a través de nuestro asistente de chat.",
 
     "ft.tag": "Dale una segunda vida a tu tecnología."
@@ -135,6 +143,14 @@ window.I18N = {
 
     "ct.eyebrow": "Contact", "ct.title": "Ready to revive your device?",
     "ct.sub": "Tell us what’s going on and we’ll get back to you as soon as possible.",
+    "ct.chatLabel": "AI assistant", "ct.chatOpen": "Open the chat",
+    "chat.title": "Revive Tech chat", "chat.open": "Open chat", "chat.close": "Close chat", "chat.send": "Send",
+    "chat.status": "AI assistant", "chat.placeholder": "Type your question…",
+    "chat.hello": "Hi! I’m the Revive Tech assistant. Tell me what’s wrong with your computer and I’ll help you figure it out.",
+    "chat.s1": "My computer is very slow", "chat.s2": "It won’t turn on", "chat.s3": "How do quotes work?",
+    "chat.note": "AI-generated answers may contain mistakes. Don’t share passwords or bank details.",
+    "chat.errDown": "I can’t answer right now. Please try again a bit later or use the contact options on the website.",
+    "chat.errRate": "You’ve sent a lot of messages in a row. Please wait a few minutes and try again.",
     "ct.area": "Service area", "ct.soon": "Coming soon: chat with us right here through our assistant.",
 
     "ft.tag": "Give your tech a second life."

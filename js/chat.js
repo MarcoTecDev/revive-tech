@@ -1,0 +1,141 @@
+/* Revive Tech · AI chat widget
+   Talks to the Cloudflare Worker set in REVIVE_CONFIG.chatEndpoint.
+   If no endpoint is configured, the widget is not shown. */
+(function () {
+  "use strict";
+  const CFG = window.REVIVE_CONFIG || {};
+  const ENDPOINT = (CFG.chatEndpoint || "").replace(/\/+$/, "");
+  if (!ENDPOINT) return;
+
+  const STORE_KEY = "rt-chat";
+  const MAX_LEN = 800;
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "es");
+  const t = (k) => (window.I18N[lang()] && window.I18N[lang()][k]) || window.I18N.es[k] || k;
+
+  let history = [];
+  try { history = JSON.parse(sessionStorage.getItem(STORE_KEY) || "[]"); } catch (e) { history = []; }
+  const save = () => { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-30))); } catch (e) {} };
+
+  /* ---------- DOM ---------- */
+  const root = document.createElement("div");
+  root.className = "chat";
+  root.innerHTML = `
+    <button class="chat__fab" type="button" aria-expanded="false" aria-controls="chatPanel">
+      <svg class="chat__ico-open" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+      <svg class="chat__ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <section class="chat__panel" id="chatPanel" role="dialog" aria-modal="false" hidden>
+      <header class="chat__head">
+        <img src="assets/logo-icon-light.png" alt="" width="28" height="28">
+        <div><b>Revive Tech</b><span class="chat__status"><i></i><span data-chat="status"></span></span></div>
+        <button class="chat__x" type="button" data-chat-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="chat__log" aria-live="polite"></div>
+      <div class="chat__chips"></div>
+      <form class="chat__form">
+        <input type="text" maxlength="${MAX_LEN}" autocomplete="off" required>
+        <button type="submit" class="chat__send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="chat__note" data-chat="note"></p>
+    </section>`;
+  document.body.appendChild(root);
+
+  const fab = root.querySelector(".chat__fab");
+  const panel = root.querySelector(".chat__panel");
+  const log = root.querySelector(".chat__log");
+  const chips = root.querySelector(".chat__chips");
+  const form = root.querySelector(".chat__form");
+  const input = form.querySelector("input");
+  const sendBtn = form.querySelector(".chat__send");
+  let busy = false;
+
+  function bubble(role, text, extra) {
+    const el = document.createElement("div");
+    el.className = `chat__msg chat__msg--${role}${extra ? " " + extra : ""}`;
+    el.textContent = text; // plain text only: never inject HTML from the model
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  function renderStatic() {
+    root.querySelector('[data-chat="status"]').textContent = t("chat.status");
+    root.querySelector('[data-chat="note"]').textContent = t("chat.note");
+    input.placeholder = t("chat.placeholder");
+    input.setAttribute("aria-label", t("chat.placeholder"));
+    fab.setAttribute("aria-label", t("chat.open"));
+    root.querySelector("[data-chat-close]").setAttribute("aria-label", t("chat.close"));
+    sendBtn.setAttribute("aria-label", t("chat.send"));
+    panel.setAttribute("aria-label", t("chat.title"));
+  }
+
+  function renderLog() {
+    log.innerHTML = "";
+    bubble("bot", t("chat.hello"));
+    history.forEach((m) => bubble(m.role === "user" ? "user" : "bot", m.content));
+    chips.innerHTML = "";
+    if (!history.length) {
+      ["chat.s1", "chat.s2", "chat.s3"].forEach((k) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "chat__chip"; b.textContent = t(k);
+        b.addEventListener("click", () => send(t(k)));
+        chips.appendChild(b);
+      });
+    }
+  }
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    root.classList.toggle("is-open", open);
+    fab.setAttribute("aria-expanded", String(open));
+    if (open) { log.scrollTop = log.scrollHeight; setTimeout(() => input.focus(), 50); }
+  }
+
+  async function send(text) {
+    text = (text || "").trim().slice(0, MAX_LEN);
+    if (!text || busy) return;
+    busy = true; sendBtn.disabled = true; chips.innerHTML = "";
+    history.push({ role: "user", content: text }); save();
+    bubble("user", text);
+    input.value = "";
+    const typing = bubble("bot", "", "chat__typing");
+    typing.innerHTML = "<span></span><span></span><span></span>";
+
+    let reply = null, err = "unavailable";
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
+      const res = await fetch(ENDPOINT + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-16), lang: lang() }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      const data = await res.json().catch(() => ({}));
+      if (data && typeof data.reply === "string" && data.reply.trim()) reply = data.reply.trim();
+      else if (data && data.error) err = data.error;
+    } catch (e) { err = "unavailable"; }
+
+    typing.remove();
+    if (reply) {
+      history.push({ role: "assistant", content: reply }); save();
+      bubble("bot", reply);
+    } else {
+      history.pop(); save(); // let the visitor retry the same message later
+      bubble("bot", t(err === "rate_limited" ? "chat.errRate" : "chat.errDown"), "chat__msg--error");
+    }
+    busy = false; sendBtn.disabled = false;
+    if (!panel.hidden) input.focus();
+  }
+
+  fab.addEventListener("click", () => setOpen(panel.hidden));
+  root.querySelector("[data-chat-close]").addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-open-chat]")) { e.preventDefault(); setOpen(true); } });
+  form.addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+  document.addEventListener("rt:lang", () => { renderStatic(); renderLog(); });
+
+  renderStatic();
+  renderLog();
+})();

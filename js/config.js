@@ -14,5 +14,8 @@ window.REVIVE_CONFIG = {
   instagram: "",
 
   // Zona donde trabajas (ej: "Madrid"). Aparece en la sección de contacto.
-  area: ""
+  area: "",
+
+  // Dirección del chatbot (Cloudflare Worker). Vacío = el chat no aparece.
+  chatEndpoint: ""
 };

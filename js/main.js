@@ -23,6 +23,7 @@
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     store.set("rt-lang", lang);
     buildContact();
+    document.dispatchEvent(new CustomEvent("rt:lang", { detail: lang }));
   }
   function initialLang() {
     const q = new URLSearchParams(location.search).get("lang");
@@ -43,7 +44,8 @@
     if (CFG.email) items.push(`<a class="clink" href="mailto:${esc(CFG.email)}"><small>Email</small><span>${esc(CFG.email)}</span>${arrow}</a>`);
     if (CFG.instagram) items.push(`<a class="clink" href="https://instagram.com/${esc(CFG.instagram)}" target="_blank" rel="noopener"><small>Instagram</small><span>@${esc(CFG.instagram)}</span>${arrow}</a>`);
     if (CFG.area) items.push(`<div class="clink clink--static"><small>${t("ct.area")}</small><span>${esc(CFG.area)}</span></div>`);
-    if (!CFG.whatsapp && !CFG.email && !CFG.instagram) items.push(`<p class="contact__soon"><span class="live"></span>${t("ct.soon")}</p>`);
+    if (CFG.chatEndpoint) items.unshift(`<button type="button" class="clink clink--chat" data-open-chat><small>${t("ct.chatLabel")}</small><span>${t("ct.chatOpen")}</span>${arrow}</button>`);
+    else if (!CFG.whatsapp && !CFG.email && !CFG.instagram) items.push(`<p class="contact__soon"><span class="live"></span>${t("ct.soon")}</p>`);
     const cl = $("#contactLinks"); if (cl) cl.innerHTML = items.join("");
   }
 
