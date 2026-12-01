@@ -1,10 +1,10 @@
 /* Revive Tech · translations (ES / EN) */
 window.I18N = {
   es: {
-    "meta.title": "Revive Tech · Reparación y mejora de ordenadores",
+    "meta.title": "Revive Tech · Reparación de ordenadores, consolas y móviles",
     "meta.aboutTitle": "Quién soy · Revive Tech", "meta.aboutDesc": "Conoce a Marco, fundador de Revive Tech: reparación y mejora de ordenadores con trato cercano.",
     "ab.ctaTitle": "¿Hablamos de tu equipo?", "ab.ctaText": "Cuéntame qué le pasa y te diré cómo puedo ayudarte.", "ab.cta": "Ir a contacto", "ab.back": "Ver servicios",
-    "meta.desc": "Revive Tech: reparamos, mejoramos y optimizamos tus ordenadores para darles una segunda vida. Diagnóstico claro, presupuesto sin sorpresas.",
+    "meta.desc": "Revive Tech: reparamos y mejoramos ordenadores, consolas y móviles para darles una segunda vida. Diagnóstico claro, presupuesto sin sorpresas.",
     "nav.services": "Servicios", "nav.results": "Resultados", "nav.process": "Proceso", "nav.faq": "FAQ", "nav.contact": "Contacto",
     "nav.about": "Quién soy",
     "ab.eyebrow": "Quién soy", "ab.title": "Hola, soy Marco.", "ab.role": "Fundador de Revive Tech",
@@ -27,13 +27,15 @@ window.I18N = {
 
     "svc.eyebrow": "Servicios",
     "svc.title": "Todo lo que tu equipo necesita para volver a la vida.",
-    "svc.sub": "Trabajamos con portátiles y ordenadores de sobremesa, de cualquier marca.",
+    "svc.sub": "Ordenadores de cualquier marca, consolas y móviles.",
     "svc.1.t": "Diagnóstico y reparación", "svc.1.d": "¿No enciende, se reinicia o hace ruidos raros? Localizamos el fallo y te explicamos qué pasa antes de tocar nada.",
     "svc.2.t": "Mejoras de hardware", "svc.2.d": "Cambio de disco duro a SSD y ampliación de RAM: la forma más barata de que un equipo antiguo vuele.",
     "svc.3.t": "Limpieza y mantenimiento", "svc.3.d": "Limpieza interna de polvo y cambio de pasta térmica para que deje de calentarse y de sonar como un avión.",
     "svc.4.t": "Sistemas operativos", "svc.4.d": "Instalación limpia de Windows o Linux, controladores y programas esenciales, listo para usar.",
     "svc.5.t": "Seguridad y optimización", "svc.5.d": "Eliminamos virus, publicidad y programas basura, y ajustamos el sistema para que arranque rápido.",
     "svc.6.t": "Copias de seguridad", "svc.6.d": "Salvamos tus fotos y documentos y te dejamos un sistema de copias para que no vuelvas a perder nada.",
+    "svc.7.t": "Consolas y mandos", "svc.7.d": "Mandos con drift o botones que fallan, y consolas que se calientan, hacen mucho ruido o no encienden.",
+    "svc.8.t": "Teléfonos móviles", "svc.8.d": "¿No carga, va lento o se apaga solo? Revisamos tu móvil y te decimos si compensa repararlo antes de hacer nada.",
 
     "ba.eyebrow": "Antes y después", "ba.title": "El mismo ordenador. Otra vida.",
     "ba.sub": "Arrastra el control para ver la diferencia que puede marcar una buena puesta a punto.",
@@ -82,10 +84,10 @@ window.I18N = {
   },
 
   en: {
-    "meta.title": "Revive Tech · Computer repair & upgrades",
+    "meta.title": "Revive Tech · Computer, console & phone repair",
     "meta.aboutTitle": "About me · Revive Tech", "meta.aboutDesc": "Meet Marco, founder of Revive Tech: computer repair and upgrades with a personal touch.",
     "ab.ctaTitle": "Shall we talk about your device?", "ab.ctaText": "Tell me what’s wrong and I’ll tell you how I can help.", "ab.cta": "Go to contact", "ab.back": "See services",
-    "meta.desc": "Revive Tech: we repair, upgrade and optimise your computers to give them a second life. Clear diagnosis, no-surprise quotes.",
+    "meta.desc": "Revive Tech: we repair and upgrade computers, consoles and phones to give them a second life. Clear diagnosis, no-surprise quotes.",
     "nav.services": "Services", "nav.results": "Results", "nav.process": "Process", "nav.faq": "FAQ", "nav.contact": "Contact",
     "nav.about": "About me",
     "ab.eyebrow": "About me", "ab.title": "Hi, I’m Marco.", "ab.role": "Founder of Revive Tech",
@@ -108,13 +110,15 @@ window.I18N = {
 
     "svc.eyebrow": "Services",
     "svc.title": "Everything your device needs to come back to life.",
-    "svc.sub": "We work with laptops and desktop computers of any brand.",
+    "svc.sub": "Computers of any brand, game consoles and phones.",
     "svc.1.t": "Diagnosis & repair", "svc.1.d": "Won’t turn on, keeps restarting or making strange noises? We find the fault and explain it before touching anything.",
     "svc.2.t": "Hardware upgrades", "svc.2.d": "Hard drive to SSD swaps and RAM upgrades: the cheapest way to make an old machine fly.",
     "svc.3.t": "Cleaning & maintenance", "svc.3.d": "Internal dust cleaning and fresh thermal paste so it stops overheating and sounding like a jet engine.",
     "svc.4.t": "Operating systems", "svc.4.d": "Clean install of Windows or Linux, with drivers and essential software, ready to use.",
     "svc.5.t": "Security & optimisation", "svc.5.d": "We remove viruses, adware and bloatware, and tune the system so it boots fast.",
     "svc.6.t": "Backups", "svc.6.d": "We rescue your photos and documents and set up backups so you never lose anything again.",
+    "svc.7.t": "Consoles & controllers", "svc.7.d": "Controllers with stick drift or faulty buttons, and consoles that overheat, get very loud or won’t turn on.",
+    "svc.8.t": "Mobile phones", "svc.8.d": "Won’t charge, running slow or switching itself off? We check your phone and tell you if a repair is worth it before doing anything.",
 
     "ba.eyebrow": "Before & after", "ba.title": "Same computer. New life.",
     "ba.sub": "Drag the handle to see the difference a proper tune-up can make.",
