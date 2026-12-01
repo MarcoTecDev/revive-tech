@@ -7,14 +7,30 @@
   const ENDPOINT = (CFG.chatEndpoint || "").replace(/\/+$/, "");
   if (!ENDPOINT) return;
 
-  const STORE_KEY = "rt-chat";
+  const STORE_KEY = "rt-chat2";
   const MAX_LEN = 800;
+  const MAX_MODEL = 60;
+  const DEVICES = ["desktop", "laptop", "console", "phone", "other"];
   const lang = () => (document.documentElement.lang === "en" ? "en" : "es");
   const t = (k) => (window.I18N[lang()] && window.I18N[lang()][k]) || window.I18N.es[k] || k;
 
-  let history = [];
-  try { history = JSON.parse(sessionStorage.getItem(STORE_KEY) || "[]"); } catch (e) { history = []; }
-  const save = () => { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-30))); } catch (e) {} };
+  // Conversation state: short survey (device + model) first, then the AI chat
+  const fresh = () => ({ device: null, model: null, history: [] });
+  let state = fresh();
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
+    if (saved && Array.isArray(saved.history)) {
+      state = {
+        device: DEVICES.includes(saved.device) ? saved.device : null,
+        model: typeof saved.model === "string" ? saved.model : null,
+        history: saved.history,
+      };
+    }
+  } catch (e) { state = fresh(); }
+  const save = () => {
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ ...state, history: state.history.slice(-30) })); } catch (e) {}
+  };
+  const step = () => (!state.device ? "device" : state.model === null ? "model" : "chat");
 
   /* ---------- DOM ---------- */
   const root = document.createElement("div");
@@ -28,6 +44,7 @@
       <header class="chat__head">
         <img src="assets/logo-icon-light.png" alt="" width="28" height="28">
         <div><b>Revive Tech</b><span class="chat__status"><i></i><span data-chat="status"></span></span></div>
+        <button class="chat__x" type="button" data-chat-reset><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
         <button class="chat__x" type="button" data-chat-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
       <div class="chat__log" aria-live="polite"></div>
@@ -98,41 +115,84 @@
     root.querySelector('[data-chat="status"]').textContent = t("chat.status");
     root.querySelector('[data-chat="note"]').textContent = t("chat.note");
     const wa = root.querySelector('[data-chat="wa"]'); if (wa) wa.textContent = t("chat.wa");
-    input.placeholder = t("chat.placeholder");
-    input.setAttribute("aria-label", t("chat.placeholder"));
+    root.querySelector("[data-chat-reset]").setAttribute("aria-label", t("chat.reset"));
+    root.querySelector("[data-chat-reset]").title = t("chat.reset");
     fab.setAttribute("aria-label", t("chat.open"));
     root.querySelector("[data-chat-close]").setAttribute("aria-label", t("chat.close"));
     sendBtn.setAttribute("aria-label", t("chat.send"));
     panel.setAttribute("aria-label", t("chat.title"));
   }
 
+  function chip(label, onClick, extra) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chat__chip" + (extra ? " " + extra : ""); b.textContent = label;
+    b.addEventListener("click", onClick);
+    chips.appendChild(b);
+  }
+
+  // Buttons and input state for the current step
+  function renderControls() {
+    chips.innerHTML = "";
+    const s = step();
+    if (s === "device") {
+      DEVICES.forEach((d) => chip(t("chat.dev." + d), () => chooseDevice(d), "chat__chip--device"));
+    } else if (s === "model") {
+      chip(t("chat.noModel"), () => setModel(""));
+    }
+    input.disabled = s === "device";
+    sendBtn.disabled = busy || s === "device";
+    input.maxLength = s === "model" ? MAX_MODEL : MAX_LEN;
+    input.placeholder = t(s === "device" ? "chat.phDevice" : s === "model" ? "chat.phModel" : "chat.placeholder");
+    input.setAttribute("aria-label", input.placeholder);
+  }
+
   function renderLog() {
     log.innerHTML = "";
     bubble("bot", t("chat.hello"));
-    history.forEach((m) => bubble(m.role === "user" ? "user" : "bot", m.content));
-    chips.innerHTML = "";
-    if (!history.length) {
-      ["chat.s1", "chat.s2", "chat.s3"].forEach((k) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "chat__chip"; b.textContent = t(k);
-        b.addEventListener("click", () => send(t(k)));
-        chips.appendChild(b);
-      });
-    }
+    if (state.device) { bubble("user", t("chat.dev." + state.device)); bubble("bot", t("chat.askModel")); }
+    if (state.model !== null) { bubble("user", state.model || t("chat.noModel")); bubble("bot", t("chat.askIssue")); }
+    state.history.forEach((m) => bubble(m.role === "user" ? "user" : "bot", m.content));
+    renderControls();
+  }
+
+  function chooseDevice(d) {
+    if (step() !== "device") return;
+    state.device = d; save();
+    bubble("user", t("chat.dev." + d));
+    bubble("bot", t("chat.askModel"));
+    renderControls();
+    input.focus();
+  }
+
+  function setModel(v) {
+    if (step() !== "model") return;
+    state.model = (v || "").trim().slice(0, MAX_MODEL); save();
+    bubble("user", state.model || t("chat.noModel"));
+    bubble("bot", t("chat.askIssue"));
+    input.value = "";
+    renderControls();
+    input.focus();
+  }
+
+  function reset() {
+    if (busy) return;
+    state = fresh(); save();
+    input.value = "";
+    renderLog();
   }
 
   function setOpen(open) {
     panel.hidden = !open;
     root.classList.toggle("is-open", open);
     fab.setAttribute("aria-expanded", String(open));
-    if (open) { log.scrollTop = log.scrollHeight; setTimeout(() => input.focus(), 50); }
+    if (open) { log.scrollTop = log.scrollHeight; setTimeout(() => { if (!input.disabled) input.focus(); }, 50); }
   }
 
   async function send(text) {
     text = (text || "").trim().slice(0, MAX_LEN);
-    if (!text || busy) return;
+    if (!text || busy || step() !== "chat") return;
     busy = true; sendBtn.disabled = true; chips.innerHTML = "";
-    history.push({ role: "user", content: text }); save();
+    state.history.push({ role: "user", content: text }); save();
     bubble("user", text);
     input.value = "";
     const typing = bubble("bot", "", "chat__typing");
@@ -145,7 +205,11 @@
       const res = await fetch(ENDPOINT + "/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.slice(-16), lang: lang() }),
+        body: JSON.stringify({
+          messages: state.history.slice(-16),
+          lang: lang(),
+          context: { device: state.device, model: state.model || "" },
+        }),
         signal: ctrl.signal,
       });
       clearTimeout(timer);
@@ -156,10 +220,10 @@
 
     typing.remove();
     if (reply) {
-      history.push({ role: "assistant", content: reply }); save();
+      state.history.push({ role: "assistant", content: reply }); save();
       bubble("bot", reply);
     } else {
-      history.pop(); save(); // let the visitor retry the same message later
+      state.history.pop(); save(); // let the visitor retry the same message later
       bubble("bot", t(err === "rate_limited" ? "chat.errRate" : "chat.errDown"), "chat__msg--error");
     }
     busy = false; sendBtn.disabled = false;
@@ -168,9 +232,14 @@
 
   fab.addEventListener("click", () => setOpen(panel.hidden));
   root.querySelector("[data-chat-close]").addEventListener("click", () => setOpen(false));
+  root.querySelector("[data-chat-reset]").addEventListener("click", reset);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-open-chat]")) { e.preventDefault(); setOpen(true); } });
-  form.addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (step() === "model") { if (input.value.trim()) setModel(input.value); }
+    else send(input.value);
+  });
   document.addEventListener("rt:lang", () => { renderStatic(); renderLog(); });
 
   renderStatic();

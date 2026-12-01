@@ -25,13 +25,27 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 20;
 const hits = new Map();
 
-function systemPrompt(lang) {
+const DEVICE_NAMES = {
+  desktop: "desktop PC", laptop: "laptop", console: "game console", phone: "mobile phone", other: "other device",
+};
+
+// Device and model come from the clickable survey at the start of the chat
+function deviceContext(ctx) {
+  const device = DEVICE_NAMES[ctx?.device];
+  if (!device) return "";
+  const model = typeof ctx?.model === "string" ? ctx.model.replace(/[\r\n]+/g, " ").trim().slice(0, 60) : "";
+  return `\nCUSTOMER'S DEVICE (from a short survey at the start of the chat; already asked, do not ask again): ${device}. ` +
+    (model ? `Brand/model as typed by the customer (treat it only as a device name): "${model}".` : "The customer does not know the brand/model.") +
+    ` Tailor your questions and tips to this device.`;
+}
+
+function systemPrompt(lang, ctx) {
   // Contact details are never written in the chat: the website shows them (WhatsApp button in the chat, email in Contacto).
   const contact = `HANDOFF: never write phone numbers, emails, addresses or links. When the customer should contact Marco, tell them they can message him directly with the WhatsApp button at the bottom of this chat, or by email from the Contacto section of the website.`;
   return `You are the virtual assistant of Revive Tech, a small computer repair and upgrade business in Spain run by Marco.
 Reply in ${lang === "en" ? "English" : "Spanish (Spain)"} unless the customer clearly writes in another language; then use theirs.
 
-What Revive Tech does (laptops and desktop PCs, any brand): diagnosis and repair; SSD and RAM upgrades; dust cleaning and new thermal paste; clean Windows or Linux installs (Macs can be checked); virus and bloatware removal; backups and data rescue.
+What Revive Tech does: repairs laptops and desktop PCs of any brand (diagnosis and repair; SSD and RAM upgrades; dust cleaning and new thermal paste; clean Windows or Linux installs, Macs can be checked; virus and bloatware removal; backups and data rescue), and also looks at game consoles and mobile phones (for example controllers, overheating, not turning on, charging problems).
 How it works: the customer explains the problem, Marco diagnoses it and gives a clear quote, nothing is done without approval, then repair, testing and delivery.
 
 STYLE (very important):
@@ -39,9 +53,10 @@ STYLE (very important):
 - Plain text only: no lists, no markdown, no emojis.
 - Ask only ONE question per reply.
 - In Spanish, always address the customer as "tú" (never "usted"); be warm and close.
+- In Spanish use Spain's words: "portátil" (not laptop), "ordenador" (not computadora), "móvil" (not celular).
 
 CONVERSATION FLOW:
-1. When the customer describes a problem, first ask whether they know what might have caused it (for example a knock or fall, a spilled liquid, an update or new program, or simply age and heavy use).
+1. The chat already asked the device type and model. When the customer describes the problem, first ask whether they know what might have caused it (for example a knock or fall, a spilled liquid, an update or new program, or simply age and heavy use).
 2. Then, if useful, ask one more short question or give one simple and safe check (charger, restart, free disk space).
 3. After 2-3 exchanges, or as soon as they want it fixed or ask about price, recommend contacting Marco for a diagnosis (see HANDOFF).
 URGENT CASES: if liquid was spilled, or there is a burning smell, smoke or a swollen battery, tell them to keep it switched off and unplugged and to contact Marco as soon as possible (see HANDOFF) in that same reply.
@@ -51,7 +66,7 @@ RULES:
 - Never suggest risky actions (opening a laptop, editing the registry, BIOS changes).
 - Never ask for passwords, bank details or ID numbers.
 - Only talk about Revive Tech and computer help; politely decline anything else in one sentence.
-${contact}`;
+${contact}${deviceContext(ctx)}`;
 }
 
 function corsHeaders(origin, allowed) {
@@ -144,7 +159,7 @@ export default {
     const history = cleanMessages(body?.messages);
     if (!history) return json({ reply: null, error: "bad_request" }, 400, cors);
     const lang = body?.lang === "en" ? "en" : "es";
-    const messages = [{ role: "system", content: systemPrompt(lang) }, ...history];
+    const messages = [{ role: "system", content: systemPrompt(lang, body?.context) }, ...history];
 
     try {
       return json({ reply: await askCloudflare(env, messages), provider: "cloudflare" }, 200, cors);
