@@ -276,3 +276,8 @@ a.clink:hover svg { stroke: var(--blue-2); transform: translate(3px, -3px); }
   .chat { right: 16px; bottom: 16px; }
   .chat__panel { position: fixed; inset: auto 8px 84px 8px; width: auto; height: min(70svh, 560px); }
 }
+.chat__msg--bot a { color: var(--blue-2); text-decoration: underline; text-underline-offset: 2px; }
+.chat__foot { display: flex; flex-direction: column; gap: 6px; padding: 0 14px 12px; }
+.chat__foot .chat__note { padding: 0; }
+.chat__wa { font-size: 13px; font-weight: 500; color: var(--green); }
+.chat__wa:hover { text-decoration: underline; }

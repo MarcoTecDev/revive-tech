@@ -36,7 +36,10 @@
         <input type="text" maxlength="${MAX_LEN}" autocomplete="off" required>
         <button type="submit" class="chat__send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
-      <p class="chat__note" data-chat="note"></p>
+      <div class="chat__foot">
+        <p class="chat__note" data-chat="note"></p>
+        ${CFG.whatsapp ? `<a class="chat__wa" href="https://wa.me/${String(CFG.whatsapp).replace(/\D/g, "")}" target="_blank" rel="noopener" data-chat="wa"></a>` : ""}
+      </div>
     </section>`;
   document.body.appendChild(root);
 
@@ -53,10 +56,39 @@
   const tidy = (s) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1")
     .replace(/^#{1,6}\s+/gm, "").replace(/`([^`]+)`/g, "$1").trim();
 
+  // Turn phone numbers, emails and links in bot replies into safe, clickable links
+  const LINK_RE = /(https?:\/\/[^\s<>"']+|[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d\s]{7,14}\d)/g;
+  function appendLinked(el, text) {
+    let last = 0;
+    text.replace(LINK_RE, (m, _g, idx) => {
+      let token = m, trail = "";
+      while (/[.,;:!?)]$/.test(token)) { trail = token.slice(-1) + trail; token = token.slice(0, -1); }
+      el.appendChild(document.createTextNode(text.slice(last, idx)));
+      let href = null;
+      if (/^https?:\/\//.test(token)) href = token;
+      else if (token.includes("@")) href = "mailto:" + token;
+      else {
+        const digits = token.replace(/\D/g, "");
+        if (digits.length >= 9) href = "https://wa.me/" + (digits.length === 9 ? "34" + digits : digits);
+      }
+      if (href) {
+        const a = document.createElement("a");
+        a.href = href; a.textContent = token;
+        if (!href.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
+        el.appendChild(a);
+      } else el.appendChild(document.createTextNode(token));
+      if (trail) el.appendChild(document.createTextNode(trail));
+      last = idx + m.length;
+      return m;
+    });
+    el.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   function bubble(role, text, extra) {
     const el = document.createElement("div");
     el.className = `chat__msg chat__msg--${role}${extra ? " " + extra : ""}`;
-    el.textContent = text; // plain text only: never inject HTML from the model
+    if (role === "bot") appendLinked(el, text); // plain text + safe links, never model HTML
+    else el.textContent = text;
     log.appendChild(el);
     log.scrollTop = log.scrollHeight;
     return el;
@@ -65,6 +97,7 @@
   function renderStatic() {
     root.querySelector('[data-chat="status"]').textContent = t("chat.status");
     root.querySelector('[data-chat="note"]').textContent = t("chat.note");
+    const wa = root.querySelector('[data-chat="wa"]'); if (wa) wa.textContent = t("chat.wa");
     input.placeholder = t("chat.placeholder");
     input.setAttribute("aria-label", t("chat.placeholder"));
     fab.setAttribute("aria-label", t("chat.open"));

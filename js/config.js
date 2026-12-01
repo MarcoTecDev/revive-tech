@@ -5,10 +5,10 @@
    ============================================================ */
 window.REVIVE_CONFIG = {
   // Email donde quieres recibir las solicitudes (ej: "contacto@tudominio.com")
-  email: "",
+  email: "mcarropeyper@gmail.com",
 
   // WhatsApp con prefijo de país, solo números (ej: "34600123456")
-  whatsapp: "",
+  whatsapp: "34660031421",
 
   // Instagram sin @ (ej: "revivetech")
   instagram: "",
