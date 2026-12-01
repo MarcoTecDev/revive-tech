@@ -18,8 +18,8 @@
     lang = window.I18N[next] ? next : "es";
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
-    document.title = t("meta.title");
-    const md = $('meta[name="description"]'); if (md) md.content = t("meta.desc");
+    document.title = t(document.body.dataset.page === "about" ? "meta.aboutTitle" : "meta.title");
+    const md = $('meta[name="description"]'); if (md) md.content = t(document.body.dataset.page === "about" ? "meta.aboutDesc" : "meta.desc");
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     store.set("rt-lang", lang);
     buildContact();
@@ -44,7 +44,7 @@
     if (CFG.instagram) items.push(`<a class="clink" href="https://instagram.com/${esc(CFG.instagram)}" target="_blank" rel="noopener"><small>Instagram</small><span>@${esc(CFG.instagram)}</span>${arrow}</a>`);
     if (CFG.area) items.push(`<div class="clink clink--static"><small>${t("ct.area")}</small><span>${esc(CFG.area)}</span></div>`);
     if (!CFG.whatsapp && !CFG.email && !CFG.instagram) items.push(`<p class="contact__soon"><span class="live"></span>${t("ct.soon")}</p>`);
-    $("#contactLinks").innerHTML = items.join("");
+    const cl = $("#contactLinks"); if (cl) cl.innerHTML = items.join("");
   }
 
   /* ---------- Preloader ---------- */
@@ -55,7 +55,9 @@
     document.body.classList.add("is-loaded");
     setTimeout(() => pre && pre.remove(), 800);
   };
-  if (reduceMotion) hidePre();
+  let seen = false;
+  try { seen = sessionStorage.getItem("rt-seen") === "1"; sessionStorage.setItem("rt-seen", "1"); } catch (e) {}
+  if (reduceMotion || seen) { if (pre) pre.style.display = "none"; hidePre(); }
   else window.addEventListener("load", () => setTimeout(hidePre, 1100));
   setTimeout(hidePre, 3500);
 
@@ -84,7 +86,7 @@
   const burger = $("#burger");
   const setMenu = (open) => { document.body.classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", String(open)); };
   burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
-  navLinks.forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  $$("#navLinks a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
   /* ---------- Reveal on scroll ---------- */
   const revObs = new IntersectionObserver((entries) => {
@@ -101,6 +103,7 @@
 
   /* ---------- Before / after ---------- */
   const cmp = $("#compare"), range = $("#compareRange");
+  if (cmp && range) {
   const setPos = (v) => cmp.style.setProperty("--pos", v + "%");
   range.addEventListener("input", () => setPos(range.value));
   if (!reduceMotion) {
@@ -119,9 +122,11 @@
     }, { threshold: 0.5 });
     cmpObs.observe(cmp);
   }
+  }
 
   /* ---------- Process slider with progress bars ---------- */
   const tabs = $$(".steps__tab"), track = $("#stepsTrack"), stepsEl = $("#steps");
+  if (stepsEl && track && tabs.length) {
   const DURATION = 5500;
   let current = 0, startTs = null, elapsed = 0, paused = false, inView = false;
   function goTo(i) {
@@ -158,6 +163,7 @@
   });
   goTo(0);
   requestAnimationFrame(loop);
+  }
 
   /* ---------- FAQ: one open at a time ---------- */
   $$(".faq details").forEach((d) => d.addEventListener("toggle", () => {

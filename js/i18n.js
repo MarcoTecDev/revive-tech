@@ -2,6 +2,8 @@
 window.I18N = {
   es: {
     "meta.title": "Revive Tech · Reparación y mejora de ordenadores",
+    "meta.aboutTitle": "Quién soy · Revive Tech", "meta.aboutDesc": "Conoce a Marco, fundador de Revive Tech: reparación y mejora de ordenadores con trato cercano.",
+    "ab.ctaTitle": "¿Hablamos de tu equipo?", "ab.ctaText": "Cuéntame qué le pasa y te diré cómo puedo ayudarte.", "ab.cta": "Ir a contacto", "ab.back": "Ver servicios",
     "meta.desc": "Revive Tech: reparamos, mejoramos y optimizamos tus ordenadores para darles una segunda vida. Diagnóstico claro, presupuesto sin sorpresas.",
     "nav.services": "Servicios", "nav.results": "Resultados", "nav.process": "Proceso", "nav.faq": "FAQ", "nav.contact": "Contacto",
     "nav.about": "Quién soy",
@@ -70,6 +72,8 @@ window.I18N = {
 
   en: {
     "meta.title": "Revive Tech · Computer repair & upgrades",
+    "meta.aboutTitle": "About me · Revive Tech", "meta.aboutDesc": "Meet Marco, founder of Revive Tech: computer repair and upgrades with a personal touch.",
+    "ab.ctaTitle": "Shall we talk about your device?", "ab.ctaText": "Tell me what’s wrong and I’ll tell you how I can help.", "ab.cta": "Go to contact", "ab.back": "See services",
     "meta.desc": "Revive Tech: we repair, upgrade and optimise your computers to give them a second life. Clear diagnosis, no-surprise quotes.",
     "nav.services": "Services", "nav.results": "Results", "nav.process": "Process", "nav.faq": "FAQ", "nav.contact": "Contact",
     "nav.about": "About me",

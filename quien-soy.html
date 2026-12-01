@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quién soy · Revive Tech</title>
+  <meta name="description" content="Conoce a Marco, fundador de Revive Tech: reparación y mejora de ordenadores con trato cercano.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quién soy · Revive Tech">
+  <meta property="og:description" content="Dale una segunda vida a tu tecnología · Give your tech a second life">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="about">
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img src="assets/logo-icon-light.png" alt="" class="preloader__logo" width="88" height="87">
+    <svg class="preloader__pulse" viewBox="0 0 200 40"><path d="M0 20 H70 L80 6 L92 36 L104 10 L112 20 H200"/></svg>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand" aria-label="Revive Tech">
+        <img src="assets/logo-icon-light.png" alt="" width="30" height="30">
+        <span>Revive<b>Tech</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="index.html#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="index.html#antes-despues" data-i18n="nav.results">Resultados</a>
+        <a href="index.html#proceso" data-i18n="nav.process">Proceso</a>
+        <a href="quien-soy.html" class="is-active" aria-current="page" data-i18n="nav.about">Quién soy</a>
+        <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="index.html#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <span>/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav__burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ABOUT -->
+    <section class="section about-page" id="quien-soy">
+      <div class="container split split--about">
+        <div class="about__card reveal" aria-hidden="true">
+          <span class="about__mono">M</span>
+          <img src="assets/logo-icon-light.png" alt="" class="about__logo" width="40" height="40">
+          <div class="about__cap"><b>Marco</b><span data-i18n="ab.role">Fundador de Revive Tech</span></div>
+        </div>
+        <div>
+          <p class="eyebrow reveal" data-i18n="ab.eyebrow">Quién soy</p>
+          <h1 class="about__title reveal" data-i18n="ab.title">Hola, soy Marco.</h1>
+          <p class="lead reveal" data-i18n="ab.p1">Soy el fundador de Revive Tech. Me apasiona la tecnología y me estoy formando en informática: sistemas, programación y bases de datos.</p>
+          <p class="lead reveal" data-i18n="ab.p2">Creé Revive Tech con una idea sencilla: muchos ordenadores no necesitan ser sustituidos, solo necesitan a alguien que los entienda. Te atiendo yo personalmente y te explico todo con claridad.</p>
+          <ul class="about__facts reveal">
+            <li data-i18n="ab.f1">Trato directo conmigo</li>
+            <li data-i18n="ab.f2">Español e inglés</li>
+            <li data-i18n="ab.f3">Si no compensa, te lo digo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="contact__title reveal" data-i18n="ab.ctaTitle">¿Hablamos de tu equipo?</h2>
+        <p class="lead reveal" data-i18n="ab.ctaText">Cuéntame qué le pasa y te diré cómo puedo ayudarte.</p>
+        <div class="hero__ctas reveal">
+          <a href="index.html#contacto" class="btn"><span data-i18n="ab.cta">Ir a contacto</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="index.html#servicios" class="link" data-i18n="ab.back">Ver servicios</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="brand"><img src="assets/logo-icon-light.png" alt="" width="26" height="26"><span>Revive<b>Tech</b></span></a>
+      <p>© <span id="year"></span> Revive Tech · <span data-i18n="ft.tag">Dale una segunda vida a tu tecnología.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
