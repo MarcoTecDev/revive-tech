@@ -4,6 +4,12 @@ window.I18N = {
     "meta.title": "Revive Tech · Reparación y mejora de ordenadores",
     "meta.desc": "Revive Tech: reparamos, mejoramos y optimizamos tus ordenadores para darles una segunda vida. Diagnóstico claro, presupuesto sin sorpresas.",
     "nav.services": "Servicios", "nav.results": "Resultados", "nav.process": "Proceso", "nav.faq": "FAQ", "nav.contact": "Contacto",
+    "nav.about": "Quién soy",
+    "ab.eyebrow": "Quién soy", "ab.title": "Hola, soy Marco.", "ab.role": "Fundador de Revive Tech",
+    "ab.p1": "Soy el fundador de Revive Tech. Me apasiona la tecnología y me estoy formando en informática: sistemas, programación y bases de datos.",
+    "ab.p2": "Creé Revive Tech con una idea sencilla: muchos ordenadores no necesitan ser sustituidos, solo necesitan a alguien que los entienda. Te atiendo yo personalmente y te explico todo con claridad.",
+    "ab.f1": "Trato directo conmigo", "ab.f2": "Español e inglés", "ab.f3": "Si no compensa, te lo digo",
+   
     "nav.cta": "Pide presupuesto",
 
     "hero.badge": "Reparación · Mejoras · Optimización",
@@ -66,6 +72,12 @@ window.I18N = {
     "meta.title": "Revive Tech · Computer repair & upgrades",
     "meta.desc": "Revive Tech: we repair, upgrade and optimise your computers to give them a second life. Clear diagnosis, no-surprise quotes.",
     "nav.services": "Services", "nav.results": "Results", "nav.process": "Process", "nav.faq": "FAQ", "nav.contact": "Contact",
+    "nav.about": "About me",
+    "ab.eyebrow": "About me", "ab.title": "Hi, I’m Marco.", "ab.role": "Founder of Revive Tech",
+    "ab.p1": "I’m the founder of Revive Tech. I’m passionate about technology and I’m training in IT: systems, programming and databases.",
+    "ab.p2": "I started Revive Tech with a simple idea: many computers don’t need replacing, they just need someone who understands them. I’ll look after you personally and explain everything clearly.",
+    "ab.f1": "You deal directly with me", "ab.f2": "Spanish & English", "ab.f3": "If it’s not worth it, I’ll tell you",
+   
     "nav.cta": "Get a quote",
 
     "hero.badge": "Repair · Upgrades · Optimisation",
